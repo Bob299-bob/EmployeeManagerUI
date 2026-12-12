@@ -1,59 +1,71 @@
-# EmployeeUI
+# Employee Management System – Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
+Angular frontend for the Secure Employee Management System. The application provides a role-aware interface for employees, managers, and administrators to access employee-management features.
 
-## Development server
+## Project Overview
 
-To start a local development server, run:
+This repository contains the user interface. It communicates with the Employee Management Web API for authentication and data operations.
+
+## Main Areas
+
+- Login and user registration
+- Role-based navigation and protected pages
+- Employee directory and employee-management screens
+- Employee self-profile
+- Query/concern submission and tracking
+- Form validation and user feedback through toast notifications
+
+> The screens and available actions depend on the features enabled by the connected backend and the authenticated user's role.
+
+## Technology Stack
+
+- Angular 20
+- TypeScript
+- HTML and CSS
+- Angular Router
+- Angular HttpClient
+
+## Prerequisites
+
+- Node.js and npm
+- Angular CLI compatible with the project
+- Running instance of the Employee Management API
+
+## Run Locally
 
 ```bash
+git clone https://github.com/Bob299-bob/EmployeeManagerUI.git
+cd EmployeeManagerUI
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+If Angular CLI is not installed globally, run the project with:
 
 ```bash
-ng generate component component-name
+npx ng serve
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Backend Configuration
 
-```bash
-ng generate --help
+Configure the API base URL in the frontend environment or API service configuration used by the project. Replace the sample value with the URL of your running backend.
+
+```text
+http://localhost:<API_PORT>
 ```
 
-## Building
+Do not commit production secrets or private environment configuration.
 
-To build the project run:
+## Related Project
 
-```bash
-ng build
-```
+- Backend/API: Secure Employee Management System API (configure the actual API repository URL here).
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Notes
 
-## Running unit tests
+This repository contains the frontend application. Authentication, authorization, validation, and data persistence must also be enforced by the backend; frontend route guards alone are not a security boundary.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Author
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Boby Gupta

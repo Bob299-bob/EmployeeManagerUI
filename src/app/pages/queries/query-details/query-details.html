@@ -1,0 +1,100 @@
+<div class="page-header">
+  <button class="back-button" (click)="goBack()">← Back to Queries</button>
+</div>
+
+<div class="page-container">
+  <div *ngIf="isLoading" class="info-message">Loading query details...</div>
+
+  <ng-container *ngIf="query">
+    <div class="page-header">
+      <div>
+        <h2>{{ query.subject }}</h2>
+        <p>Query #{{ query.id }}</p>
+      </div>
+
+      <span class="status-badge">
+        {{ query.status }}
+      </span>
+    </div>
+
+    <div class="query-card">
+      <h3>Query Information</h3>
+
+      <div class="detail-row">
+        <strong>Employee:</strong>
+        <span>{{ query.employeeName }}</span>
+      </div>
+
+      <div class="detail-row">
+        <strong>Created:</strong>
+        <span>{{ query.createdAt | date: 'medium' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <strong>Description:</strong>
+        <span class="description">{{ query.description }}</span>
+      </div>
+
+      <div *ngIf="isManagerOrAdmin" class="status-update">
+        <label for="status">Update Status</label>
+
+        <select id="status" [(ngModel)]="selectedStatus">
+          <option value="Open">Open</option>
+          <option value="InProgress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+          <option value="Closed">Closed</option>
+        </select>
+
+        <button
+          type="button"
+          (click)="updateStatus()"
+          [disabled]="isUpdatingStatus || selectedStatus === query.status"
+        >
+          {{ isUpdatingStatus ? 'Updating...' : 'Update Status' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="conversation-card">
+      <h3>Conversation</h3>
+
+      <div *ngIf="!query.messages || query.messages.length === 0" class="empty-messages">
+        No messages yet.
+      </div>
+
+      <div class="message-list">
+        <div class="chat-message" *ngFor="let item of query.messages">
+          <div class="message-header">
+            <strong>{{ item.senderName }}</strong>
+            <span>{{ item.senderRole }}</span>
+            <small>{{ item.sentAt | date: 'short' }}</small>
+          </div>
+
+          <p>{{ item.message }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="isClosed" class="closed-notice">
+        This query is closed. New messages cannot be sent.
+      </div>
+
+      <form *ngIf="!isClosed" class="message-form" (ngSubmit)="sendMessage()">
+        <label for="message">Write a Message</label>
+
+        <textarea
+          id="message"
+          name="message"
+          [(ngModel)]="message"
+          placeholder="Type your message..."
+          rows="3"
+          maxlength="2000"
+          required
+        ></textarea>
+
+        <button type="submit" [disabled]="isSending || !message.trim()">
+          {{ isSending ? 'Sending...' : 'Send Message' }}
+        </button>
+      </form>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,85 @@
+<div class="dashboard">
+  <!-- Header -->
+  <div class="page-heading">
+    <div>
+      <h1>Manager Dashboard</h1>
+      <p>Manage employee records and monitor your team.</p>
+    </div>
+
+    <a routerLink="/manager/employees/create" class="primary-button"> + Add Employee </a>
+  </div>
+
+  <!-- Dashboard Cards -->
+  <div class="overview-grid">
+    <div class="overview-card">
+      <div class="card-icon blue">E</div>
+      <div>
+        <h3>Employee Management</h3>
+        <p>View employee records and manage employee information.</p>
+        <a routerLink="/manager/employees"> View Employees → </a>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="card-icon green">+</div>
+      <div>
+        <h3>Add Employee</h3>
+        <p>Add a new employee to the system.</p>
+        <a routerLink="/manager/employees/create"> Create Employee → </a>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="card-icon purple">U</div>
+      <div>
+        <h3>Update Employee</h3>
+        <p>Update employee contact and professional details.</p>
+        <a routerLink="/manager/employees"> Update Records → </a>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="card-icon orange">P</div>
+      <div>
+        <h3>Team Records</h3>
+        <p>Access employee information and department details.</p>
+        <a routerLink="/manager/employees"> View Team Records → </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-heading">
+    <h2>Quick Actions</h2>
+    <p>Frequently used employee management operations.</p>
+  </div>
+
+  <div class="quick-actions">
+    <a routerLink="/manager/employees/create" class="action-card">
+      <span class="action-icon">+</span>
+      <div>
+        <h3>Add New Employee</h3>
+        <p>Create an employee record.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a routerLink="/manager/employees" class="action-card">
+      <span class="action-icon">E</span>
+      <div>
+        <h3>View All Employees</h3>
+        <p>Browse employee records.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <!-- Permissions -->
+  <div class="information-card">
+    <h3>Manager Access</h3>
+    <p>
+      You can view, create and update employee records. User account management, role changes and
+      employee deletion are restricted to Admin users.
+    </p>
+  </div>
+</div>

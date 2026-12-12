@@ -1,0 +1,176 @@
+<div class="app-layout">
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay" [class.show]="isSidebarOpen" (click)="closeSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.sidebar-open]="isSidebarOpen">
+    <!-- Sidebar Brand -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">EP</div>
+
+      <div class="brand-text">
+        <h2>Employee Portal</h2>
+        <span>Management System</span>
+      </div>
+
+      <button class="close-sidebar" type="button" (click)="closeSidebar()" aria-label="Close menu">
+        &times;
+      </button>
+    </div>
+
+    <!-- User Information -->
+    <div class="user-info">
+      <div class="user-avatar">
+        {{ userName.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="user-details">
+        <h3>{{ userName }}</h3>
+        <p>{{ userRole }}</p>
+      </div>
+    </div>
+
+    <!-- Navigation Heading -->
+    <div class="nav-heading">MENU</div>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+      <!-- ================= ADMIN NAVIGATION ================= -->
+
+      <ng-container *ngIf="userRole === 'Admin'">
+        <a
+          routerLink="/admin/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeSidebar()"
+        >
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a routerLink="/admin/employees" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="nav-icon">♙</span>
+          <span>Employees</span>
+        </a>
+
+        <a routerLink="/admin/user-management" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="nav-icon">⚙</span>
+          <span>User Management</span>
+        </a>
+
+        <!-- Admin Queries -->
+        <a routerLink="/admin/queries" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="nav-icon">✉</span>
+          <span>Employee Queries</span>
+        </a>
+      </ng-container>
+
+      <!-- ================= MANAGER NAVIGATION ================= -->
+
+      <ng-container *ngIf="userRole === 'Manager'">
+        <a
+          routerLink="/manager/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeSidebar()"
+        >
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a routerLink="/manager/employees" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="nav-icon">♙</span>
+          <span>Employees</span>
+        </a>
+
+        <a
+          routerLink="/manager/employees/create"
+          routerLinkActive="active"
+          (click)="closeSidebar()"
+        >
+          <span class="nav-icon">+</span>
+          <span>Add Employee</span>
+        </a>
+
+        <!-- Manager Queries -->
+        <a routerLink="/manager/queries" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="nav-icon">✉</span>
+          <span>Employee Queries</span>
+        </a>
+      </ng-container>
+
+      <!-- ================= EMPLOYEE NAVIGATION ================= -->
+
+      <ng-container *ngIf="userRole === 'Employee'">
+        <a
+          routerLink="/employee/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeSidebar()"
+        >
+          <span class="nav-icon">♙</span>
+          <span>My Profile</span>
+        </a>
+
+        <!-- Employee Queries -->
+        <a routerLink="/employee/queries" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="nav-icon">✉</span>
+          <span>My Queries</span>
+        </a>
+      </ng-container>
+    </nav>
+
+    <!-- ================= SIDEBAR FOOTER ================= -->
+
+    <div class="sidebar-footer">
+      <div class="footer-label">ACCOUNT</div>
+
+      <button class="logout-button" type="button" (click)="logout()">
+        <span class="logout-icon">↪</span>
+        <span>Logout</span>
+      </button>
+
+      <p class="sidebar-version">Employee Portal v1.0</p>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+
+  <main class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <!-- Mobile Menu Button -->
+        <button
+          class="menu-button"
+          type="button"
+          (click)="toggleSidebar()"
+          aria-label="Toggle navigation"
+          [attr.aria-expanded]="isSidebarOpen"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="topbar-title">
+          <h2>Employee Management System</h2>
+          <p>Welcome back, {{ userName }}</p>
+        </div>
+      </div>
+
+      <!-- User Role -->
+      <div class="topbar-right">
+        <div class="role-badge">
+          <span class="status-dot"></span>
+          {{ userRole }}
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

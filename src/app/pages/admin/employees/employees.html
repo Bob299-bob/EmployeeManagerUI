@@ -1,0 +1,62 @@
+<div class="employees-page">
+  <div class="page-heading">
+    <div>
+      <h1>Employees</h1>
+      <p>View and manage employee records.</p>
+    </div>
+
+    <a [routerLink]="employeeCreateRoute" class="primary-button"> Add Employee </a>
+  </div>
+
+  <div *ngIf="isLoading" class="message">Loading employees...</div>
+
+  <div class="table-wrapper" *ngIf="!isLoading">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Employee Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Designation</th>
+          <th>Department</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let employee of employees">
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.phoneNumber }}</td>
+          <td>{{ employee.designation }}</td>
+          <td>{{ employee.departmentName || employee.departmentId }}</td>
+
+          <td>
+            <span [class.active]="employee.isActive" [class.inactive]="!employee.isActive">
+              {{ employee.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+
+          <td class="actions">
+            <button class="edit-button" (click)="editEmployee(employee.id)">Edit</button>
+
+            <button
+              *ngIf="userRole === 'Admin'"
+              class="delete-button"
+              (click)="deleteEmployee(employee.id)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="employees.length === 0">
+          <td colspan="8" class="empty-message">No employees found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

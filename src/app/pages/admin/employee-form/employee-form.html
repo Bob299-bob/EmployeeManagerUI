@@ -1,0 +1,141 @@
+<div class="form-page">
+  <div class="page-heading">
+    <div>
+      <h1>{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h1>
+      <p>
+        {{ isEditMode ? 'Update employee information.' : 'Enter the new employee information.' }}
+      </p>
+    </div>
+
+    <a [routerLink]="employeeListRoute" class="back-button">Back to Employees</a>
+  </div>
+
+  <div *ngIf="isLoading && isEditMode" class="message">Loading employee details...</div>
+
+  <form *ngIf="!isLoading || !isEditMode" [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" formControlName="firstName" />
+        <small
+          *ngIf="employeeForm.get('firstName')?.touched && employeeForm.get('firstName')?.invalid"
+        >
+          First name is required.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" formControlName="lastName" />
+        <small
+          *ngIf="employeeForm.get('lastName')?.touched && employeeForm.get('lastName')?.invalid"
+        >
+          Last name is required.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" formControlName="dateOfBirth" />
+        <small
+          *ngIf="
+            employeeForm.get('dateOfBirth')?.touched && employeeForm.get('dateOfBirth')?.invalid
+          "
+        >
+          Date of birth is required.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <select formControlName="gender">
+          <option value="">Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <small *ngIf="employeeForm.get('gender')?.touched && employeeForm.get('gender')?.invalid">
+          Select a gender.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+        <small *ngIf="employeeForm.get('email')?.touched && employeeForm.get('email')?.invalid">
+          Enter a valid email.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" formControlName="phoneNumber" />
+        <small
+          *ngIf="
+            employeeForm.get('phoneNumber')?.touched && employeeForm.get('phoneNumber')?.invalid
+          "
+        >
+          Phone number is required.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Designation</label>
+        <input type="text" formControlName="designation" />
+        <small
+          *ngIf="
+            employeeForm.get('designation')?.touched && employeeForm.get('designation')?.invalid
+          "
+        >
+          Designation is required.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Salary</label>
+        <input type="number" formControlName="salary" min="0" />
+      </div>
+
+      <div class="form-group">
+        <label>Department ID</label>
+        <input type="number" formControlName="departmentId" min="1" />
+        <small
+          *ngIf="
+            employeeForm.get('departmentId')?.touched && employeeForm.get('departmentId')?.invalid
+          "
+        >
+          Enter a valid department ID.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Emergency Contact</label>
+        <input type="text" formControlName="emergencyContact" />
+        <small
+          *ngIf="
+            employeeForm.get('emergencyContact')?.touched &&
+            employeeForm.get('emergencyContact')?.invalid
+          "
+        >
+          Emergency contact is required.
+        </small>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Address</label>
+        <textarea rows="3" formControlName="address"></textarea>
+        <small *ngIf="employeeForm.get('address')?.touched && employeeForm.get('address')?.invalid">
+          Address is required.
+        </small>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a [routerLink]="employeeListRoute" class="cancel-button">Cancel</a>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Saving...' : isEditMode ? 'Update Employee' : 'Create Employee' }}
+      </button>
+    </div>
+  </form>
+</div>

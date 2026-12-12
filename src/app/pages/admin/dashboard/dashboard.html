@@ -1,0 +1,113 @@
+<div class="dashboard">
+  <!-- Page Header -->
+  <div class="page-heading">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Manage employees, managers and user accounts.</p>
+    </div>
+
+    <a routerLink="/admin/employees/create" class="primary-button"> <span>+</span> Add Employee </a>
+  </div>
+
+  <!-- Dashboard Overview -->
+  <div class="overview-grid">
+    <div class="overview-card">
+      <div class="overview-icon blue">E</div>
+      <div>
+        <h3>Employee Management</h3>
+        <p>Manage employee records and information.</p>
+        <a routerLink="/admin/employees">View Employees →</a>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon purple">U</div>
+      <div>
+        <h3>User Management</h3>
+        <p>View all registered users and manage their roles.</p>
+        <a routerLink="/admin/user-management">Manage Users →</a>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon green">M</div>
+      <div>
+        <h3>Manager Management</h3>
+        <p>View managers and create new manager accounts.</p>
+        <a routerLink="/admin/user-management" [queryParams]="{ filter: 'Manager' }">
+          Manage Managers →
+        </a>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon orange">A</div>
+      <div>
+        <h3>Account Management</h3>
+        <p>Activate or deactivate employee and manager accounts.</p>
+        <a routerLink="/admin/user-management"> Manage Accounts → </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-heading">
+    <h2>Quick Actions</h2>
+    <p>Frequently used administrative operations.</p>
+  </div>
+
+  <div class="quick-actions">
+    <a routerLink="/admin/employees/create" class="action-card">
+      <span class="action-symbol">+</span>
+      <div>
+        <h3>Add Employee</h3>
+        <p>Create a new employee record.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a
+      routerLink="/admin/user-management"
+      [queryParams]="{ create: 'manager' }"
+      class="action-card"
+    >
+      <span class="action-symbol">+</span>
+      <div>
+        <h3>Create Manager</h3>
+        <p>Create a new manager account.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a routerLink="/admin/employees" class="action-card">
+      <span class="action-symbol">E</span>
+      <div>
+        <h3>View Employees</h3>
+        <p>View and update employee records.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a routerLink="/admin/user-management" class="action-card">
+      <span class="action-symbol">U</span>
+      <div>
+        <h3>Manage User Roles</h3>
+        <p>Change Manager and Employee roles.</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <!-- Information Section -->
+  <div class="information-card">
+    <div>
+      <h3>Administration Panel</h3>
+      <p>
+        As an Admin, you can manage employee records, create manager accounts, control user roles
+        and manage account status.
+      </p>
+    </div>
+
+    <a routerLink="/admin/user-management"> Open User Management → </a>
+  </div>
+</div>

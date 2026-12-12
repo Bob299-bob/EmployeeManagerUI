@@ -1,0 +1,75 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h2>Employee Queries</h2>
+      <p>View and manage queries submitted by employees.</p>
+    </div>
+
+    <button type="button" class="refresh-button" (click)="loadQueries()">Refresh</button>
+  </div>
+
+  <div class="filter-section">
+    <label for="statusFilter">Filter by Status:</label>
+
+    <select
+      id="statusFilter"
+      [value]="selectedStatus"
+      (change)="onStatusChange($any($event.target).value)"
+    >
+      <option value="All">All Queries</option>
+      <option value="Open">Open</option>
+      <option value="InProgress">In Progress</option>
+      <option value="Resolved">Resolved</option>
+      <option value="Closed">Closed</option>
+    </select>
+
+    <span class="total-count"> Total: {{ filteredQueries.length }} </span>
+  </div>
+
+  <div *ngIf="isLoading" class="info-message">Loading queries...</div>
+
+  <div *ngIf="!isLoading && filteredQueries.length === 0" class="empty-state">
+    <h3>No queries found</h3>
+    <p>There are no queries for the selected status.</p>
+  </div>
+
+  <div class="table-container" *ngIf="!isLoading && filteredQueries.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Query ID</th>
+          <th>Employee</th>
+          <th>Subject</th>
+          <th>Status</th>
+          <th>Created Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let query of filteredQueries">
+          <td>#{{ query.id }}</td>
+          <td>{{ query.employeeName }}</td>
+          <td>{{ query.subject }}</td>
+
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(query.status)">
+              {{ query.status }}
+            </span>
+          </td>
+
+          <td>{{ query.createdAt | date: 'mediumDate' }}</td>
+
+          <td>
+            <a
+              [routerLink]="['/' + (isAdmin ? 'admin' : 'manager') + '/queries', query.id]"
+              class="view-link"
+            >
+              View Details
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

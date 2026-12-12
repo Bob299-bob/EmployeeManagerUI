@@ -1,0 +1,66 @@
+<div class="profile-page">
+  <h1>My Profile</h1>
+  <p class="subtitle">View your employee information.</p>
+
+  <div *ngIf="isLoading" class="message">Loading your profile...</div>
+
+  <div class="profile-card" *ngIf="employee">
+    <div class="profile-heading">
+      <div class="avatar">
+        {{ employee.firstName.charAt(0).toUpperCase() }}
+      </div>
+
+      <div>
+        <h2>{{ employee.firstName }} {{ employee.lastName }}</h2>
+        <p>{{ employee.designation }}</p>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <div>
+        <label>Email</label>
+        <p>{{ employee.email }}</p>
+      </div>
+
+      <div>
+        <label>Phone Number</label>
+        <p>{{ employee.phoneNumber }}</p>
+      </div>
+
+      <div>
+        <label>Date of Birth</label>
+        <p>{{ employee.dateOfBirth | date: 'mediumDate' }}</p>
+      </div>
+
+      <div>
+        <label>Gender</label>
+        <p>{{ employee.gender }}</p>
+      </div>
+
+      <div>
+        <label>Department</label>
+        <p>{{ employee.departmentName || employee.departmentId }}</p>
+      </div>
+
+      <div>
+        <label>Designation</label>
+        <p>{{ employee.designation }}</p>
+      </div>
+
+      <div>
+        <label>Emergency Contact</label>
+        <p>{{ employee.emergencyContact }}</p>
+      </div>
+
+      <div>
+        <label>Address</label>
+        <p>{{ employee.address }}</p>
+      </div>
+
+      <div>
+        <label>Employment Status</label>
+        <p>{{ employee.isActive ? 'Active' : 'Inactive' }}</p>
+      </div>
+    </div>
+  </div>
+</div>

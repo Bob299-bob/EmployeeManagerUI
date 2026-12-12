@@ -1,0 +1,58 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h2>Create New Query</h2>
+      <p>Submit your issue or request to the management team.</p>
+    </div>
+
+    <a routerLink="/employee/queries" class="back-button"> Back to Queries </a>
+  </div>
+
+  <div class="form-card">
+    <form (ngSubmit)="submitQuery()" #queryForm="ngForm">
+      <div class="form-group">
+        <label for="subject">Subject</label>
+
+        <input
+          type="text"
+          id="subject"
+          name="subject"
+          [(ngModel)]="subject"
+          placeholder="Enter query subject"
+          maxlength="150"
+          required
+          #subjectInput="ngModel"
+        />
+
+        <small *ngIf="subjectInput.invalid && subjectInput.touched"> Subject is required. </small>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="description"
+          placeholder="Explain your issue or request..."
+          rows="6"
+          maxlength="2000"
+          required
+          #descriptionInput="ngModel"
+        ></textarea>
+
+        <small *ngIf="descriptionInput.invalid && descriptionInput.touched">
+          Description is required.
+        </small>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/employee/queries" class="cancel-button"> Cancel </a>
+
+        <button type="submit" [disabled]="isSubmitting || queryForm.invalid">
+          {{ isSubmitting ? 'Submitting...' : 'Submit Query' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

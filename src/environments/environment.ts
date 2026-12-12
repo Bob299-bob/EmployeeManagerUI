@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:5292/api',
+  apiUrl: 'https://employee-manager-api-erco.onrender.com/api',
 };
